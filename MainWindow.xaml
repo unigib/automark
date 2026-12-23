@@ -1,0 +1,83 @@
+<Window
+    x:Class="AutoMark.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="AutoMark">
+    <Grid x:Name="Root" Padding="16" RowSpacing="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="4">
+            <TextBlock Text="AutoMark" Style="{StaticResource TitleTextBlockStyle}" />
+            <TextBlock Text="A suggested mark, reviewed and decided by you." />
+        </StackPanel>
+        <Grid x:Name="Form" Grid.Row="1" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <ScrollViewer x:Name="ConfigurationScroll" MaxHeight="310" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="8" MaxWidth="1000" HorizontalAlignment="Stretch">
+                    <InfoBar IsOpen="True" Severity="Informational" IsClosable="False"
+                             Message="Check all content is anonymous. AI suggestions can be wrong; you decide the final mark." />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox x:Name="CourseCodeBox" Header="Course code (optional)" HorizontalAlignment="Stretch" />
+                        <ComboBox x:Name="QuestionNumberBox" Grid.Column="1" Header="Question number (optional)" HorizontalAlignment="Stretch" />
+                        <TextBox x:Name="MaximumBox" Grid.Column="2" Header="Maximum mark" Text="10" InputScope="Number" />
+                        <ComboBox x:Name="ProviderBox" Grid.Column="3" Header="Provider" SelectedIndex="0" SelectionChanged="ProviderChanged" HorizontalAlignment="Stretch">
+                            <ComboBoxItem Content="Ollama (local)" />
+                            <ComboBoxItem Content="Gemini (Google cloud)" />
+                        </ComboBox>
+                    </Grid>
+                    <StackPanel x:Name="OllamaSettings" Spacing="4">
+                        <TextBox x:Name="OllamaModelBox" Header="Installed Ollama model" Text="llama3.2" />
+                        <TextBlock Text="Requires Ollama running locally and a locally downloaded model. Do not use cloud-backed models." TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel x:Name="GeminiSettings" Spacing="4" Visibility="Collapsed">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="GeminiModelBox" Header="Gemini model" Text="gemini-3.5-flash-lite" />
+                            <PasswordBox x:Name="ApiKeyBox" Grid.Column="1" Header="Gemini API key" />
+                        </Grid>
+                        <TextBlock Text="The previewed content will be sent to Google. API usage may incur charges." TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="SaveSettingsButton" Content="Save defaults and API key" Click="SaveSettingsClicked"
+                                    ToolTipService.ToolTip="Save the question, settings and encrypted API key; answers and results are not included." />
+                            <Button Content="Save assessment" Click="SaveAssessmentClicked"
+                                    ToolTipService.ToolTip="Save the current answer and results to encrypted local history." />
+                            <Button Content="Load assessment" Click="LoadAssessmentClicked"
+                                    ToolTipService.ToolTip="Load a saved assessment, replacing the current form." />
+                            <Button x:Name="AssessButton" Content="Preview and assess" Click="AssessClicked" />
+                        </StackPanel>
+                    </ScrollViewer>
+                    <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+                    <TextBlock x:Name="HistoryStatusText" TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+            <ScrollViewer x:Name="InputScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12" MaxWidth="1000" HorizontalAlignment="Stretch">
+                    <TextBox x:Name="QuestionBox" Header="Question (paste text or HTML)" AcceptsReturn="True" TextWrapping="Wrap" Height="280" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    <TextBox x:Name="AnswerBox" Header="Anonymised answer (paste text or HTML)" AcceptsReturn="True" TextWrapping="Wrap" Height="280" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    <TextBox x:Name="SuggestionBox" Header="AI assessment and evidence" AcceptsReturn="True" TextWrapping="Wrap" Height="240" IsReadOnly="True" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    <TextBox x:Name="FinalMarkBox" Header="Your final mark" />
+                    <TextBox x:Name="FinalFeedbackBox" Header="Your final feedback" AcceptsReturn="True" TextWrapping="Wrap" Height="180" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                    <TextBlock Text="Starting another assessment clears the previous result. Save it before continuing if you need it later." TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+        <TextBlock Grid.Row="2" Text="Settings are saved only when you choose to save them." />
+    </Grid>
+</Window>

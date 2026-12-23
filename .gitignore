@@ -1,0 +1,33 @@
+# Build output and user-specific IDE files
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Local settings and assessment history
+settings.json
+settings.*.json
+!settings.example.json
+assessments/
+*.assessment
+.settings-*.tmp
+
+# Common credential and local configuration files
+.env
+.env.*
+!.env.example
+secrets.json
+.secrets/
+appsettings.json
+appsettings.*.json
+!appsettings.example.json
+launchSettings.json
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Diagnostic files may contain sensitive content
+*.log
+*.dmp

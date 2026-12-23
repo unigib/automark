@@ -1,0 +1,10 @@
+{
+  "Question": "",
+  "Maximum": "10",
+  "Provider": 0,
+  "OllamaModel": "llama3.2",
+  "GeminiModel": "gemini-3.5-flash-lite",
+  "ProtectedApiKey": "",
+  "CourseCode": "CSS41502",
+  "QuestionNumber": "11"
+}

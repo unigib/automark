@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
+    <Compile Include="..\Assessment.cs" Link="Assessment.cs" />
+    <Compile Include="..\SavedSettings.cs" Link="SavedSettings.cs" />
+    <Compile Include="..\QuestionOptions.cs" Link="QuestionOptions.cs" />
+    <Compile Include="..\SavedAssessment.cs" Link="SavedAssessment.cs" />
+  </ItemGroup>
+</Project>
