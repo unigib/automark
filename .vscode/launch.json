@@ -32,7 +32,7 @@
             "name": "C#: AutoMark.Tests",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "C:\\Users\\daver\\git\\automark\\Tests\\AutoMark.Tests.csproj",
+            "projectPath": "${workspaceFolder}\\Tests\\AutoMark.Tests.csproj",
             "launchProfileName": "AutoMark.Tests",
             "launchConfigurationId": "AutoMark.Tests"
         },

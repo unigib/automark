@@ -37,7 +37,8 @@ public sealed partial class MainWindow : Window
         SetFormEnabled(false);
         try
         {
-            var options = await QuestionOptions.LoadAsync(Path.Combine(AppContext.BaseDirectory, "question-options.json"));
+            var options = await QuestionOptions.LoadOrInitializeAsync(QuestionOptions.DefaultPath,
+                Path.Combine(AppContext.BaseDirectory, "question-options.json"));
             SetOptions(CourseCodeBox, options.CourseCodes, "");
             SetOptions(QuestionNumberBox, options.QuestionNumbers, "");
             var settings = await SettingsStore.LoadAsync(SettingsStore.DefaultPath);

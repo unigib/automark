@@ -16,6 +16,7 @@ assessments/
 *.sqlite-*
 .settings-*.tmp
 .database-settings-*.tmp
+.question-options-*.tmp
 
 # Common credential and local configuration files
 .env

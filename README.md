@@ -39,7 +39,7 @@ Exam details, question definitions and response contents (including student numb
 
 Earlier saved assessments remain in `%LOCALAPPDATA%\AutoMark\assessments`, but the app no longer provides a button to open them. They are not deleted or migrated.
 
-Edit `question-options.json` in the project folder to configure the dropdowns, then rebuild and restart the app. It contains `CourseCodes` and `QuestionNumbers` arrays of strings. By default these contain CSS41502, CSS51505 and questions 11–20. For a deployed copy, edit `question-options.json` beside the executable and restart. A previously saved selection remains available even if it is no longer listed.
+Edit `%LOCALAPPDATA%\AutoMark\question-options.json` to configure the course-code and question-number dropdowns, then restart the app. No rebuild is needed. It contains `CourseCodes` and `QuestionNumbers` arrays of distinct, non-empty strings; the file is plain text. On first startup, the app copies the options file beside the executable into this location, preserving any customisations in that file. It never overwrites an existing AppData options file. The supplied defaults contain CSS41502, CSS51505 and questions 11–20. A previously saved selection remains available even if it is no longer listed.
 
 The `.gitignore` helps prevent common local settings, credentials and assessment files from being committed. It does not protect files already tracked by Git or detect every sensitive file; review changes before committing and keep secrets out of configuration and source files.
 
@@ -49,3 +49,7 @@ The `.gitignore` helps prevent common local settings, credentials and assessment
 - **Gemini:** Create an API key in [Google AI Studio](https://aistudio.google.com/). The default model is `gemini-3.5-flash-lite`; you can change the model name if needed. Question and answer are sent to Google after confirmation. API usage and billing are separate from the desktop app; check your subscription, credits, applicable terms and institutional policy.
 
 Try a set of previously marked answers to compare models before relying on suggestions. Student content can contain instructions intended to manipulate an AI; inspect the evidence and never treat model output as the final decision.
+
+## Acknowledgements
+
+Thanks to Ignacio Hemming Jimenez, whose idea to grade CVs using Ollama inspired AutoMark.
