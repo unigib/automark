@@ -17,7 +17,8 @@ public record SavedAssessment(
     [property: JsonRequired] string GeminiModel,
     [property: JsonRequired] string Suggestion,
     [property: JsonRequired] string FinalMark,
-    [property: JsonRequired] string FinalFeedback);
+    [property: JsonRequired] string FinalFeedback,
+    string StudentNumber = "");
 
 public record AssessmentHistory(IReadOnlyList<SavedAssessment> Assessments, IReadOnlyList<string> Errors);
 
@@ -28,6 +29,8 @@ public static class AssessmentHistoryStore
 
     public static async Task SaveAsync(string directory, SavedAssessment assessment, Func<string, Task<byte[]>> protect)
     {
+        if (string.IsNullOrWhiteSpace(assessment.StudentNumber))
+            throw new ArgumentException("Enter a student number before saving an assessment.");
         byte[] encrypted = await protect(JsonSerializer.Serialize(assessment));
         Directory.CreateDirectory(directory);
         string id = Guid.NewGuid().ToString("N");
@@ -56,12 +59,7 @@ public static class AssessmentHistoryStore
             try
             {
                 string json = await unprotect(await File.ReadAllBytesAsync(path));
-                var assessment = JsonSerializer.Deserialize<SavedAssessment>(json);
-                if (assessment is null || assessment.CourseCode is null || assessment.QuestionNumber is null ||
-                    assessment.Question is null || assessment.Maximum is null || assessment.Answer is null ||
-                    assessment.OllamaModel is null || assessment.GeminiModel is null || assessment.Suggestion is null ||
-                    assessment.FinalMark is null || assessment.FinalFeedback is null || assessment.Provider is < 0 or > 1)
-                    throw new InvalidDataException("The saved assessment is invalid.");
+                var assessment = ParseAssessment(json);
                 assessments.Add(assessment);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or FormatException or ArgumentException or COMException or CryptographicException)
@@ -70,5 +68,17 @@ public static class AssessmentHistoryStore
             }
         }
         return new AssessmentHistory(assessments.OrderByDescending(a => a.SavedAt).ToArray(), errors);
+    }
+
+    internal static SavedAssessment ParseAssessment(string json)
+    {
+        var assessment = JsonSerializer.Deserialize<SavedAssessment>(json);
+        if (assessment is null || assessment.CourseCode is null || assessment.QuestionNumber is null ||
+            assessment.Question is null || assessment.Maximum is null || assessment.Answer is null ||
+            assessment.OllamaModel is null || assessment.GeminiModel is null || assessment.Suggestion is null ||
+            assessment.FinalMark is null || assessment.FinalFeedback is null || assessment.StudentNumber is null ||
+            assessment.Provider is < 0 or > 1)
+            throw new InvalidDataException("The saved assessment is invalid.");
+        return assessment;
     }
 }

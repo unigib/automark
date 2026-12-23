@@ -5,6 +5,32 @@ using Xunit;
 public class SavedSettingsTests
 {
     [Fact]
+    public async Task DatabaseLocationIsStoredSeparatelyAndCanBeChanged()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), $"automark-settings-{Guid.NewGuid():N}");
+        string path = Path.Combine(directory, "database-settings.json");
+        try
+        {
+            Assert.Null(await DatabaseSettingsStore.LoadAsync(path));
+            string first = Path.Combine(directory, "first.sqlite");
+            string second = Path.Combine(directory, "second.sqlite");
+            await DatabaseSettingsStore.SaveAsync(path, first);
+            Assert.Equal(first, await DatabaseSettingsStore.LoadAsync(path));
+            await DatabaseSettingsStore.SaveAsync(path, second);
+            Assert.Equal(second, await DatabaseSettingsStore.LoadAsync(path));
+            await Assert.ThrowsAsync<ArgumentException>(() => DatabaseSettingsStore.SaveAsync(path, "relative.sqlite"));
+            Assert.Equal(second, await DatabaseSettingsStore.LoadAsync(path));
+            await File.WriteAllTextAsync(path, """{"DatabasePath":null}""");
+            await Assert.ThrowsAsync<InvalidDataException>(() => DatabaseSettingsStore.LoadAsync(path));
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+            if (Directory.Exists(directory)) Directory.Delete(directory);
+        }
+    }
+
+    [Fact]
     public async Task SettingsRoundTripAndClearedKeyIsRemoved()
     {
         string directory = Path.Combine(Path.GetTempPath(), $"automark-test-{Guid.NewGuid():N}");

@@ -9,9 +9,13 @@ TestResults/
 settings.json
 settings.*.json
 !settings.example.json
+database-settings.json
 assessments/
 *.assessment
+*.sqlite
+*.sqlite-*
 .settings-*.tmp
+.database-settings-*.tmp
 
 # Common credential and local configuration files
 .env

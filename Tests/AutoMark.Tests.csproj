@@ -7,13 +7,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
     <PackageReference Include="HtmlAgilityPack" Version="1.12.4" />
     <Compile Include="..\Assessment.cs" Link="Assessment.cs" />
     <Compile Include="..\SavedSettings.cs" Link="SavedSettings.cs" />
+    <Compile Include="..\DatabaseSettings.cs" Link="DatabaseSettings.cs" />
     <Compile Include="..\QuestionOptions.cs" Link="QuestionOptions.cs" />
     <Compile Include="..\SavedAssessment.cs" Link="SavedAssessment.cs" />
+    <Compile Include="..\ExamStore.cs" Link="ExamStore.cs" />
+    <Compile Include="..\ExamResponseLookup.cs" Link="ExamResponseLookup.cs" />
+    <Compile Include="..\CanvasFeedback.cs" Link="CanvasFeedback.cs" />
   </ItemGroup>
 </Project>
