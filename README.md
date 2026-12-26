@@ -13,6 +13,34 @@ Open `AutoMark.csproj` in Visual Studio with the **.NET desktop development** an
 Install the C# extension and the .NET 10 SDK, then open this folder in VS Code. In **Run and Debug**, select **AutoMark (x64)** and press **F5**. The launch configuration builds the app before starting it.
 Use this launch configuration rather than running the DLL with `dotnet`: the WinUI app needs its own executable to load its resources.
 
+## Create a Windows installer
+
+Install [Inno Setup](https://jrsoftware.org/isinfo.php), or install it from PowerShell:
+
+```powershell
+winget install --id JRSoftware.InnoSetup -e
+```
+
+Create the publish directory for a self-contained x64 Release build:
+
+```powershell
+dotnet publish .\AutoMark.csproj --configuration Release --runtime win-x64 --self-contained true "-p:Platform=x64" --output .\publish
+```
+
+Compile `automark.iss` with Inno Setup:
+
+```powershell
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" .\automark.iss
+```
+
+Or run the complete publish-and-installer process:
+
+```powershell
+.\build-installer.ps1
+```
+
+The script publishes a self-contained x64 Windows release to `publish\` and creates `Output\AutoMark-Setup.exe`. The installer adds Start menu and desktop shortcuts and installs for the current Windows user.
+
 ## Assessing
 
 1. Select **New exam** and choose a course code, exam type (A1–A5) and year. The name is generated automatically, for example `CSS41502 - A3 - 2026`. Selecting an exam created this way also selects its course code. Existing exams remain available. Choose a question number, enter the student number, paste the question and an anonymised student answer, and enter the maximum mark. Course and question labels appear with the suggested result. These labels, the exam and the student-number field are not sent to the model; check pasted content separately for identifying details. Student numbers are pseudonymous and may still identify a student.

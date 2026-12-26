@@ -1,6 +1,8 @@
 # Build output and user-specific IDE files
 bin/
 obj/
+publish/
+Output/
 .vs/
 *.user
 TestResults/
